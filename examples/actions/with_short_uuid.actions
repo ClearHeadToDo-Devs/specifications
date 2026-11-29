@@ -1,4 +1,4 @@
-[ ] First task in workflow
+[ ] First task in workflow =first
 $ This task has a full UUID that can be referenced by short form $
 !2
 *Workflow
@@ -6,34 +6,34 @@ $ This task has a full UUID that can be referenced by short form $
 #01951111-cfa6-718d-b303-d7107f4005b3
 
 [ ] Second task depends on first via short UUID
-$ Using 8-character short UUID reference $
+$ A short UUID reference: # and at least 4 hex characters $
 !2
 *Workflow
 +Work
-< 01951111
+< #01951111
 #02961222-cfa6-718d-b303-d7107f4005b3
 
-[ ] Third task with full UUID reference
+[ ] Third task with full UUID reference =third
 $ Demonstrating full UUID still works $
 !2
 *Workflow
 +Work
-< 01951111-cfa6-718d-b303-d7107f4005b3
+< #01951111-cfa6-718d-b303-d7107f4005b3
 #03971333-cfa6-718d-b303-d7107f4005b3
 
-[ ] Task referencing by name
-$ Name-based references still work $
+[ ] Task referencing by alias
+$ Names are not references; an alias is $
 !3
 *Workflow
 +Work
-< First task in workflow
+< first
 #04981444-cfa6-718d-b303-d7107f4005b3
 
 [ ] Task with multiple reference styles
-$ Combining short UUID and name references $
+$ Combining short UUID and alias references $
 !2
 *Workflow
 +Work
-< 02961222
-< Third task with full UUID reference
+< #0296
+< third
 #05991555-cfa6-718d-b303-d7107f4005b3

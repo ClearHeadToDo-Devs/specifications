@@ -18,7 +18,7 @@ This directory contains example `.actions` files demonstrating various features 
 
 - **with_alias.actions** - Action aliases for stable references (`=alias-name`)
 - **with_sequential.actions** - Sequential children marker (`~`) for ordered workflows
-- **with_short_uuid.actions** - Short UUID references (8 chars) for predecessors
+- **with_short_uuid.actions** - Short UUID references (`#` and 4 or more hex characters) for predecessors
 - **with_story_path.actions** - Hierarchical story paths (`*work/clearhead/cli`)
 - **with_new_features.actions** - Comprehensive example combining all new features
 

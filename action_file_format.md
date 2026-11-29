@@ -44,21 +44,12 @@ Canonical property order (recommended for formatters and linters):
 
 ## Reference styles
 
-References are resolved in workspace scope and may be represented as:
+References are resolved in workspace scope by [Reference Syntax](./reference_syntax.md), in one of two forms:
 
-1. Full UUID (`01951111-cfa6-718d-b303-d7107f4005b3`)
-2. Short UUID prefix (`01951111`)
-3. Alias (`staging-deploy`)
-4. Name (`Wash clothes`)
+1. A UUID written with `#`, full (`#01951111-cfa6-718d-b303-d7107f4005b3`) or a prefix of at least 4 hex characters (`#01951111`)
+2. An alias or alias path (`staging-deploy`, `inbox/staging-deploy`), case-insensitive
 
-Resolution order:
-
-1. Full UUID match
-2. Short UUID prefix match
-3. Alias match (case-insensitive)
-4. Name match (case-insensitive)
-
-Unresolved references should produce lint warnings.
+Names are not references. Unresolved references should produce lint warnings.
 
 # Date and Time
 
@@ -172,7 +163,7 @@ Aliases provide stable references independent of name changes:
 
 `<ref>` denotes logical dependencies that must be closed before this act is dependency-clean.
 
-A reference names an Action or a Charter, resolved by [Reference Syntax](./reference_syntax.md). An Action is closed when it is completed or cancelled; a Charter when its `state` is `Closed` or `Cancelled` ([charters](./charters.md#frontmatter)), which only an explicit transition sets, never its actions. An Action and a Charter that share an alias make the reference ambiguous ([W009](./linting.md#w009-ambiguous-predecessor-reference)); a `c:` or `a:` prefix chooses. A Charter's `base` predecessors are waits of every Action it holds ([charters](./charters.md#optional-frontmatter)). A letter must follow the prefix's colon, so it takes an alias or a path, never a UUID, which needs no prefix; and since a date starts with a digit, `<c:2026-12-01` stays alias `c` with a due date.
+A reference names an Action or a Charter, resolved by [Reference Syntax](./reference_syntax.md). An Action is closed when it is completed or cancelled; a Charter when its `state` is `Closed` or `Cancelled` ([charters](./charters.md#frontmatter)), which only an explicit transition sets, never its actions. An Action and a Charter that share an alias make the reference ambiguous ([W009](./linting.md#w009-ambiguous-predecessor-reference)); a `c:` or `a:` prefix chooses. A Charter's `base` predecessors are waits of every Action it holds ([charters](./charters.md#optional-frontmatter)). A letter must follow the prefix's colon, so it takes an alias or a path, never a UUID, which carries `#` instead; and since a date starts with a digit, `<c:2026-12-01` stays alias `c` with a due date.
 
 ```actions
 [ ] Host a dinner < c:groceries

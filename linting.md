@@ -337,7 +337,7 @@ because the plaintext field is absent.
     ```actions
     [ ] Deploy < setup  # charters inbox and release both have =setup
     [ ] Deploy < release/setup
-    [ ] Deploy < 01951111-cfa6-718d-b303-d7107f4005b3
+    [ ] Deploy < #01951111-cfa6-718d-b303-d7107f4005b3
     ```
 
     **Rationale:** A reference must name exactly one action or charter; resolution never picks by file or collection order.
@@ -363,17 +363,17 @@ because the plaintext field is absent.
 
     **Fixable:** No
 
-    Multiple UUIDs in the workspace share the same 8-character prefix.
+    Multiple UUIDs in the workspace share the prefix a `#` reference uses.
 
     ```actions
     [ ] Task A #01951111-aaaa-aaaa-aaaa-aaaaaaaaaaaa
     [ ] Task B #01951111-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-    [ ] Task C < 01951111  # Ambiguous - matches both
+    [ ] Task C < #01951111  # Ambiguous - matches both
     ```
 
-    **Rationale:** Short UUID references should resolve to exactly one action. While prefix collisions are rare, they can occur.
+    **Rationale:** Short UUID references should resolve to exactly one action. UUIDv7 ids made close together share long prefixes, so collisions are common at 8 characters.
 
-    **Fix suggestion:** Use the full UUID or an alias for the reference.
+    **Fix suggestion:** Add characters until the prefix is unique, or use an alias.
 
 #### W012: Sequential Marker on Childless Action
 
@@ -489,6 +489,25 @@ because the plaintext field is absent.
 
     **Fix suggestion:** set the Charter back to `New` or `Blocked` until the
     predecessor closes, or drop the predecessor.
+
+#### W018: Bare UUID Reference
+
+    **Fixable:** Yes
+
+    A reference without `#` matches no alias but matches exactly one UUID,
+    full or by prefix, as earlier files wrote UUID references
+    ([Reference Syntax](./reference_syntax.md#writing-a-uuid-reference)).
+    It does not resolve.
+
+    ```actions
+    [ ] Task B < 01951111   # reads as alias 01951111
+    [ ] Task B < #01951111  # fixed
+    ```
+
+    **Rationale:** a bare reference is always an alias, so an old UUID
+    reference silently stops resolving; this finds it and says how to read it.
+
+    **Fix:** write `#` before the reference.
 
 ### 3. Style and Conventions (Info)
 

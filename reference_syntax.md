@@ -17,9 +17,17 @@ For programmatic structures, it is generally recommended to use the full UUID fo
 
 ### short UUID
 
-However, for user-facing references, we support a short UUID format that is _at least_ the first 4 characters of the UUID, as this is generally enough to avoid collisions within a single workspace, and is easy to read for humans when necessary.
+However, for user-facing references, we support a short UUID: a prefix of _at least_ 4 hex characters.
 
-When multiple UUIDs share a short prefix, the reference must include _as many characters as are needed to disambiguate_. Clients MUST accept prefixes longer than eight characters; an ambiguous prefix does not resolve by collection or file order.
+No length guarantees uniqueness. UUIDv7 begins with a millisecond timestamp, so ids made close together share long prefixes: 8 characters cover about 65 seconds. A reference must include _as many characters as are needed to disambiguate_. Clients MUST accept any length from 4 up to the full UUID, and an ambiguous prefix does not resolve by collection or file order. A tool that displays short ids SHOULD show each id's shortest unique prefix in its workspace, never under 4 characters.
+
+### Writing a UUID reference
+
+A UUID reference, full or short, starts with `#`, as an id does in the action DSL: `#01951111` or `#01951111-cfa6-718d-b303-d7107f4005b3`. Hex digits are case-insensitive. A bare reference is always an alias, even one that is all hex: `deadbeef/sub` is a path of aliases. A UUID reference stands alone; it is not a path segment.
+
+`#` starts a comment in shells and, after whitespace, in YAML, so quote it there: `clearhead show '#01951111'`, `predecessors: ['#01951111']`. A client given a bare reference that matches no alias but matches a UUID prefix SHOULD say so and suggest the quoted `#` form.
+
+Earlier files wrote UUID references bare. A parser reads such a reference as an alias; [W018](./linting.md#w018-bare-uuid-reference) reports one that matches no alias and exactly one UUID, and its fix writes the `#`.
 
 ## Alias
 
@@ -66,7 +74,7 @@ Prefixes are optional but recommended when a segment could resolve to multiple t
 Resolution failures have stable semantic categories so callers do not need to classify human-readable diagnostics:
 
 - **empty** — no reference text was supplied;
-- **invalid syntax** — a prefix has no value or the path has no segments;
+- **invalid syntax** — a prefix has no value, the path has no segments, or `#` is not followed by a UUID or at least 4 hex characters;
 - **not found** — the reference is valid but no entity matches in scope;
 - **ambiguous** — multiple entities match at the strongest available tier;
 - **type mismatch** — a typed path resolves, but to a different entity type.
@@ -77,8 +85,8 @@ Diagnostics may add contextual names and remediation. Programmatic consumers sho
 
 - Charters and actions match **aliases** or **UUIDs** only (full UUID or short UUID prefix).
 - Plans match **UUIDs** only (full UUID or short UUID prefix).
-- Matching precedence is **full UUID**, then **short UUID**, then **alias**, across the complete candidate set.
-- Multiple matches at the strongest tier within a workspace are ambiguous and MUST NOT resolve by collection or file order.
+- The syntax chooses what is matched: a `#` reference matches UUIDs only, a bare reference aliases only. Neither falls back to the other.
+- Multiple matches within a workspace are ambiguous and MUST NOT resolve by collection or file order.
 - References are **case-insensitive** for aliases.
-- **Titles, names, and Plan `SUMMARY` values are not used** for reference resolution.
+- **Titles, names, and Plan `SUMMARY` values are not used** for reference resolution. A client may offer search by name, but search is not resolution.
 - Action aliases are scoped by their containing path; UUIDs remain the strongest unambiguous form.
