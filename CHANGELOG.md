@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.10.0 — 2026-11-29
+
+Makes a UUID reference start with `#`, so a bare reference is always an alias, and adds conformance fixtures for git merge conflict markers. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.10.0/<name>.schema.json`. The grammar adopts `#` in tree-sitter-actions 0.14.0; Core adoption follows separately.
+
 ### Changed
 
 **A UUID reference starts with `#`, and a bare reference is always an alias.** `<#01951111` names an action by UUID prefix and `<01951111` an action aliased `01951111`, so an all-hex alias can head a path (`deadbeef/sub`) and a new id can no longer take over an alias reference by sharing its prefix. The syntax chooses what is matched, replacing the precedence of UUID over alias (`reference_syntax.md` Writing a UUID reference, Matching Rules). A short UUID is 4 or more hex characters, as many as needed to be unique; 8 was never enough, since 59% of 1,384 real ids need more. Tools show each id's shortest unique prefix. Names are not references anywhere: `action_file_format.md` drops its name tier, and a client may search by name but not resolve by it. New W018 reports a bare reference that matches only a UUID, and its fix writes the `#`, which is the migration. W011 no longer assumes 8 characters. Quote `#` in shells and YAML (Darrion, 2026-11-29; platform discussion hex-alias-paths).
