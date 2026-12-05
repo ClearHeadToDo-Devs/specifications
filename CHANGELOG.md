@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+**A `urn:uuid:` IRI with a full UUID is a UUID reference.** Tools and scripts should use it, since it needs no shell quoting and is the IRI the RDF publication already uses; it takes no prefixes (`reference_syntax.md` Writing a UUID reference). It writes down what clients already accepted (Darrion, 2026-12-05).
+
 ## v0.10.0 — 2026-11-29
 
 Makes a UUID reference start with `#`, so a bare reference is always an alias, and adds conformance fixtures for git merge conflict markers. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.10.0/<name>.schema.json`. The grammar adopts `#` in tree-sitter-actions 0.14.0; Core adoption follows separately.

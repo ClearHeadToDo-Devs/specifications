@@ -25,6 +25,8 @@ No length guarantees uniqueness. UUIDv7 begins with a millisecond timestamp, so 
 
 A UUID reference, full or short, starts with `#`, as an id does in the action DSL: `#01951111` or `#01951111-cfa6-718d-b303-d7107f4005b3`. Hex digits are case-insensitive. A bare reference is always an alias, even one that is all hex: `deadbeef/sub` is a path of aliases. A UUID reference stands alone; it is not a path segment.
 
+A `urn:uuid:` IRI with a full UUID is also a UUID reference: `urn:uuid:01951111-cfa6-718d-b303-d7107f4005b3`. Tools and scripts SHOULD use it, since it needs no quoting and is the IRI the RDF publication uses; it takes no prefixes, so `urn:uuid:01951111` is not a reference.
+
 `#` starts a comment in shells and, after whitespace, in YAML, so quote it there: `clearhead show '#01951111'`, `predecessors: ['#01951111']`. A client given a bare reference that matches no alias but matches a UUID prefix SHOULD say so and suggest the quoted `#` form.
 
 Earlier files wrote UUID references bare. A parser reads such a reference as an alias; [W018](./linting.md#w018-bare-uuid-reference) reports one that matches no alias and exactly one UUID, and its fix writes the `#`.
