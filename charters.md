@@ -57,9 +57,9 @@ Charter does not mean its work is ready, and it usually needs more planning
 before it is. Activation is therefore always an explicit, requested transition.
 No operation that creates or edits a Charter's document may change its state as
 a side effect, and a document created for an existing Charter declares `New`
-unless that transition was requested. Because a `New` Charter's open actions are
-invisible to engagement, implementations should report a `New` Charter that owns
-open actions.
+unless that transition was requested. Actions waiting under a `New` Charter are
+planning; an action already in progress beneath one is a contradiction the
+[process](./process.md#state) reports.
 
 Other states are permissible, but these are the minimum states Charter
 implementations must support. State transitions do not implicitly cascade to

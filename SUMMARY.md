@@ -11,6 +11,7 @@
 - [Charters](charters.md)
 - [Objectives](objectives.md)
 - [Workspace](workspace.md)
+- [Workspace diagnostics](doctor.md)
 - [Configuration](configuration.md)
 
 # The data

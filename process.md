@@ -175,7 +175,7 @@ silently normalized:
 - an `Active` descendant Charter or `InProgress` Action beneath `New` or
   `Blocked` ancestry is a warning;
 - an open descendant Charter or Action beneath `Closed` or `Cancelled` ancestry
-  is a violation.
+  is an error.
 
 An `Active` Charter with no Actions is valid and does not require a warning.
 

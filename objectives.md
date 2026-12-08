@@ -18,7 +18,7 @@ these serve the [reference syntax](./reference_syntax.md) for objectives: a char
 
 ## The Root Objective
 
-Every workspace has one root objective, `objectives/README.md`, as it has one root charter, `charters/README.md`: what the whole workspace is for. A plan without an objective is not yet a plan, so the root charter names the root objective in its `objectives`. `clearhead init` creates both, writing the objective's `alias` from `workspace_name` so that renaming the workspace later cannot rename the objective out from under the charters that name it, and the root charter's `objectives` naming it (see [Initialization](./workspace.md#initialization)). In a workspace that predates this, `doctor` reports any charter that names no objective; loading never refuses one.
+Every workspace has one root objective, `objectives/README.md`, as it has one root charter, `charters/README.md`: what the whole workspace is for. A plan without an objective is not yet a plan, so the root charter names the root objective in its `objectives`. `clearhead init` creates both, writing the objective's `alias` from `workspace_name` so that renaming the workspace later cannot rename the objective out from under the charters that name it, and the root charter's `objectives` naming it (see [Initialization](./workspace.md#initialization)). In a workspace that predates this, a charter that names no objective is a matter for the [process](./process.md) to report, not an error; loading never refuses one.
 
 #### Metrics
 For objectives that have a measurable outcome, we can also include a `metrics` field in the frontmatter that contains a list of metrics to be measured including:

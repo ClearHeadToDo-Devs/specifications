@@ -4,6 +4,8 @@
 
 ### Added
 
+**Workspace diagnostics get their own page.** `doctor.md` makes doctor the workspace's diagnostic command: by default it reports syntax, lint, workspace and configuration findings on the linter's levels (error, warning, info), lint rules are opted out one at a time, and it exits 0 clean, 1 with warnings, 2 with errors; info never changes the exit. Its checks are integrity checks, wrong under any process, each defined on the page that owns the concept. Whether work is admitted or started before its plan is the process's to report, and a workspace may change or drop those reports; a `New` Charter's actions that are not in progress are planning, not a finding. Configuration findings: invalid JSON is an error, an invalid value or a missing additional workspace a warning, an unknown field information. What `process.md` and `workspace.md` called a violation is now an error (Darrion, 2026-12-08; platform Decisions 70 and 71).
+
 **A `urn:uuid:` IRI with a full UUID is a UUID reference.** Tools and scripts should use it, since it needs no shell quoting and is the IRI the RDF publication already uses; it takes no prefixes (`reference_syntax.md` Writing a UUID reference). It writes down what clients already accepted (Darrion, 2026-12-05).
 
 ## v0.10.0 — 2026-11-29
