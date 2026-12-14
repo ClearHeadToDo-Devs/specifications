@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+**A converted one-off's first occurrence exists from acceptance.** Accepting a one-off → recurring kind change materializes the new Habit's first occurrence at once, even before its slot arrives, and Actions that waited on the one-off wait on that occurrence (`process.md` Kind changes and identity). Otherwise a dependent would point at an occurrence that does not exist until its slot arrives, and the one-off's work would vanish from the list meanwhile. It is the one exception to future slots being read-only projections (Darrion, 2026-12-14).
+
 ### Added
 
 **Workspace diagnostics get their own page.** `doctor.md` makes doctor the workspace's diagnostic command: by default it reports syntax, lint, workspace and configuration findings on the linter's levels (error, warning, info), lint rules are opted out one at a time, and it exits 0 clean, 1 with warnings, 2 with errors; info never changes the exit. Its checks are integrity checks, wrong under any process, each defined on the page that owns the concept. Whether work is admitted or started before its plan is the process's to report, and a workspace may change or drop those reports; a `New` Charter's actions that are not in progress are planning, not a finding. Configuration findings: invalid JSON is an error, an invalid value or a missing additional workspace a warning, an unknown field information. What `process.md` and `workspace.md` called a violation is now an error (Darrion, 2026-12-08; platform Decisions 70 and 71).

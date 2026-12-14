@@ -201,7 +201,7 @@ Name, human description, planned start/end, recurrence and exceptions reconcile 
 
 A Habit is a top-level line with `R:` in its charter's `.habits.actions`. Any open state generates: `[ ]` not started, `[-]` in progress and `[=]` blocked. Only `[x]` completed and `[_]` cancelled stop generation, including catch-up; each records its closed date with `%`. Closing the Habit does not close any occurrence. There is no pausing, and `[=]` has no special generation meaning. To stop for a while, close the Habit and recreate it later.
 
-An Action is materialized for **every arrived slot**, whether earlier occurrences are done or not. Missed occurrences stay open until individually completed or cancelled. Reads stay pure. Future slots are read-only projections, never editable Action rows. Catch-up may be incremental, but interruption or a limit on work per operation must not drop slots. Repeating generation must not duplicate active or archived occurrences.
+An Action is materialized for **every arrived slot**, whether earlier occurrences are done or not. Missed occurrences stay open until individually completed or cancelled. Reads stay pure. Future slots are read-only projections, never editable Action rows, except the first occurrence of a converted one-off (see [Kind changes and identity](#kind-changes-and-identity)). Catch-up may be incremental, but interruption or a limit on work per operation must not drop slots. Repeating generation must not duplicate active or archived occurrences.
 
 Only the root recurs. Its children are a template forest stamped below each occurrence, not recurring calendar components. Alternatively, a leading `template: <name>` directive in its description names a workspace template. Children win when both are present, with a warning. Template steps have persisted, stable native UUIDs; title, order and path are not their identity.
 
@@ -219,7 +219,7 @@ Series time/rule edits target the Habit. RDATE, EXDATE and time frames are prese
 
 Calendar changes between one-off and recurring work are never silently applied. The user must be able to review the resulting block and effects on children, dependencies, state, priority and contexts before authorizing the change.
 
-- An accepted one-off → recurring change retains the Action's native UUID as the Habit id; no duplicate old Action remains. The first occurrence has its own derived id, not the old Action's id.
+- An accepted one-off → recurring change retains the Action's native UUID as the Habit id; no duplicate old Action remains. The first occurrence has its own derived id, not the old Action's id. It is materialized at acceptance, even before its slot arrives, because it continues the one-off's work, and Actions that waited on the one-off wait on it.
 - An accepted recurring → one-off change ends the Habit. The newest open occurrence keeps its id and becomes the one-off Action; older open occurrences remain open for manual completion or cancellation. The resulting block must be visible, including when a calendar client returns to the original series start. If no open occurrence exists, the one-off Action keeps the Habit's UUID, as a text kind change does and as a calendar keeps one UID when an event switches between recurring and single, so every device derives the same id.
 - A text kind change moves the line between the ordinary actions file and habits file, adding or removing `R:` and retaining its UUID. It does not adopt that line as a generated occurrence.
 
