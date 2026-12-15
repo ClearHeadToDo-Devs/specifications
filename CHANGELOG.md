@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.11.0 — 2026-12-15
+
+Settles calendar identity and Habit endings (platform Decision 73): a new UID is a new event, a series deleted on the calendar completes its Habit, and W019 reports one that has run out. Stamped occurrences get their own alias, XDG variables apply on every operating system, a converted one-off's first occurrence exists from acceptance, doctor gets its own page, and `urn:uuid:` references are UUID references. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.11.0/<name>.schema.json`.
 
 ### Changed
 
