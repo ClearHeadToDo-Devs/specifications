@@ -4,6 +4,8 @@
 
 ### Changed
 
+**A series deleted on the calendar completes its Habit; one that runs out is W019.** Sync marks the Habit `[x]` with that day's `%` without asking, leaves its open occurrences open, and does not re-create a closed Habit's deleted series (`process.md` Habits). A series whose `UNTIL` has passed or `COUNT` is spent leaves its Habit open, and new warning W019 reports it until the Habit is completed or its end extended (`linting.md`). A deletion is what the user meant; a series running out may need extending (Darrion, 2026-12-15; platform Decision 73).
+
 **A new UID is a new event.** An event with an untracked UID is taken in by the rule for its kind, even when a client made it by replacing an event's UID or splitting a series; nothing is held or matched to existing work, and native identity does not carry across the replacement (`process.md` Kind changes and identity). The held-replacement rule asked sync to recognise one client's editing habits and put a step before sync for an edge case; a duplicate is visible and cheap to cancel (Darrion, 2026-12-15; platform Decision 73).
 
 **A stamped occurrence takes a generated alias, not its Habit's.** Each stamped line's alias is its template line's alias followed by `-` and the occurrence's date as its `@` is written (`review-2026-12-08`); a line with no template alias, or whose generated alias is already taken, as with two slots on one day, gets none (`process.md` Habits). Copying the alias made every occurrence share it, a duplicate alias (W010), so after two occurrences the Habit's alias named nothing reliably (Darrion, 2026-12-15).

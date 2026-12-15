@@ -509,6 +509,26 @@ because the plaintext field is absent.
 
     **Fix:** write `#` before the reference.
 
+#### W019: Habit Rule Has Run Out
+
+    **Fixable:** No
+
+    An open Habit's rule, with its exceptions, has no slot after today: its
+    `UNTIL` has passed or its `COUNT` is spent. It generates nothing more,
+    but it is still open.
+
+    ```actions
+    [ ] Water the seedlings @2026-06-01 R:FREQ=WEEKLY;UNTIL=20260901
+    ```
+
+    **Rationale:** a series that ends on its own may be finished or may need
+    extending, and only the user knows which, so the Habit stays open and
+    this says so. A series deleted on the calendar is different: the user
+    said it is done, and sync completes the Habit
+    ([process.md](./process.md#habits)).
+
+    **Fix suggestion:** complete the Habit, or extend its `UNTIL` or `COUNT`.
+
 ### 3. Style and Conventions (Info)
 
 #### I001: Closed State Requires Completed Date

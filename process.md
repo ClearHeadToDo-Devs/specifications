@@ -217,6 +217,8 @@ Rule edits change subsequent expansion, preserving all existing active and archi
 
 Series time/rule edits target the Habit. RDATE, EXDATE and time frames are preserved with it. A single-occurrence edit, including a rename, targets only its Action; edits for an occurrence not yet materialized must survive until it exists. Rescheduling changes the matching `RECURRENCE-ID` override and the materialized Action, preserving the original slot as identity.
 
+Deleting a Habit's series on the calendar completes the Habit with that day's `%`; its open occurrences stay open, and a closed Habit's deleted series is not re-created. A series whose rule runs out leaves its Habit open, and [W019](./linting.md#w019-habit-rule-has-run-out) reports it until the Habit is completed or its end extended.
+
 ### Kind changes and identity
 
 Calendar changes between one-off and recurring work are never silently applied. The user must be able to review the resulting block and effects on children, dependencies, state, priority and contexts before authorizing the change.
