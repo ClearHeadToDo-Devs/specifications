@@ -72,7 +72,7 @@ A Habit root in `.habits.actions` requires `R:` with a valid RFC 5545 RRULE and 
 
 #### Habit scope and template warnings
 
-`R:` in ordinary `.actions` is a semantic warning (in a template it is E002): move the intended Habit to the charter's `.habits.actions` rather than stripping recurrence silently. A habits root with both children and a `template: <name>` directive warns; children win. Missing persisted Habit or template-step ids block deterministic stamping and are reported for explicit identity minting. Unresolved transport-identity relationships must remain visible and must not silently merge native identities.
+`R:` in ordinary `.actions` is a semantic warning (in a template it is E002): move the intended Habit to the charter's `.habits.actions` rather than stripping recurrence silently. A habits root with both children and a `template: <name>` directive warns; children win. Missing persisted Habit or template-step ids block deterministic stamping and are reported for explicit identity minting.
 
 #### E003: Empty Context Tag
 

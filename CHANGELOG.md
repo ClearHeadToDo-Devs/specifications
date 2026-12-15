@@ -4,6 +4,8 @@
 
 ### Changed
 
+**A new UID is a new event.** An event with an untracked UID is taken in by the rule for its kind, even when a client made it by replacing an event's UID or splitting a series; nothing is held or matched to existing work, and native identity does not carry across the replacement (`process.md` Kind changes and identity). The held-replacement rule asked sync to recognise one client's editing habits and put a step before sync for an edge case; a duplicate is visible and cheap to cancel (Darrion, 2026-12-15; platform Decision 73).
+
 **A stamped occurrence takes a generated alias, not its Habit's.** Each stamped line's alias is its template line's alias followed by `-` and the occurrence's date as its `@` is written (`review-2026-12-08`); a line with no template alias, or whose generated alias is already taken, as with two slots on one day, gets none (`process.md` Habits). Copying the alias made every occurrence share it, a duplicate alias (W010), so after two occurrences the Habit's alias named nothing reliably (Darrion, 2026-12-15).
 
 **XDG variables apply on every operating system; without them, each system's own default does.** Config, data and state resolve to `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` when set, on Windows and macOS too, and otherwise to the system's default: the `~/.config` family on Linux, `~/Library/Application Support` on macOS, `%APPDATA%` (config, data) and `%LOCALAPPDATA%` (state) on Windows (`configuration.md` XDG Base Directory Compliance). `configuration.md` required the Linux defaults everywhere while `workspace.md` said `%APPDATA%` on Windows, so the CLI and the Neovim plugin each followed one page and looked for the user workspace in different places on Windows (Darrion, 2026-12-15).

@@ -225,7 +225,7 @@ Calendar changes between one-off and recurring work are never silently applied. 
 - An accepted recurring → one-off change ends the Habit. The newest open occurrence keeps its id and becomes the one-off Action; older open occurrences remain open for manual completion or cancellation. The resulting block must be visible, including when a calendar client returns to the original series start. If no open occurrence exists, the one-off Action keeps the Habit's UUID, as a text kind change does and as a calendar keeps one UID when an event switches between recurring and single, so every device derives the same id.
 - A text kind change moves the line between the ordinary actions file and habits file, adding or removing `R:` and retaining its UUID. It does not adopt that line as a generated occurrence.
 
-Transport UID replacement and `this and following` splits do not establish native identity. Retaining native identity after replacement requires an explicitly user-confirmed link, never automatic matching. Ambiguous relationships remain unresolved; a suspected replacement with no candidate stays held without creating a new entity until the user supplies a link. A possible match is not proof of identity.
+An event's UID is its identity ([RFC 5545](https://www.rfc-editor.org/rfc/rfc5545#section-3.8.4.7)). An event with an untracked UID is new, even when a client made it by replacing an event's UID or by splitting a series (`this and following`): it is taken in by the rule for its kind, and is never held or matched to existing work. Native identity does not carry across a UID replacement; a resulting duplicate is cancelled by hand.
 
 ### Plans vs Actions
 
