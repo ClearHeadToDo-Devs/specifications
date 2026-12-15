@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**Doctor checks a few rules, each case levelled by what it costs.** `doctor.md` groups its workspace checks under eight rules (Readable, Identified, Unique, Resolves, Owned, Agrees, Migrated, Configured) instead of a list of checks, and names what is not doctor's: process reports and an implementation's own contract. It departs from Core in four places: an ambiguous predecessor is an error, notes stored in another Charter's sidecar are information, a missing parent with open actions folds into the missing-parent case, and a missing charter id and implausible creation dates leave doctor (Darrion, 2026-12-08; still under his review).
+
 ## v0.11.0 — 2026-12-15
 
 Settles calendar identity and Habit endings (platform Decision 73): a new UID is a new event, a series deleted on the calendar completes its Habit, and W019 reports one that has run out. Stamped occurrences get their own alias, XDG variables apply on every operating system, a converted one-off's first occurrence exists from acceptance, doctor gets its own page, and `urn:uuid:` references are UUID references. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.11.0/<name>.schema.json`.

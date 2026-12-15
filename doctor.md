@@ -7,7 +7,7 @@ created: 2026-12-08
 
 # Workspace Diagnostics
 
-`doctor` is the workspace's diagnostic command: it answers whether anything in the workspace is wrong. Each check is defined on the page that owns the concept; this page says what doctor runs, how it ranks findings and how it exits.
+`doctor` is the workspace's diagnostic command: it answers whether anything in the workspace is wrong. This page says what doctor runs, the rules it checks, how it ranks findings and how it exits.
 
 ## Sources
 
@@ -15,9 +15,7 @@ Doctor reports findings from four sources, all on the same levels. The other sou
 
 - **Syntax:** a file cannot be read ([Action file format](./action_file_format.md)). A file that does not parse cleanly hides its actions from the workspace ([Workspace](./workspace.md)).
 - **Lint:** what one file means ([Linting](./linting.md)). Doctor runs every enabled rule by default; a rule is opted out one at a time, as linting allows.
-- **Workspace:** what has to hold across files, charters, objectives and sidecars under any process (Checks, below).
-
-Doctor checks integrity: what is wrong whatever way of working a workspace follows. Whether work is admitted, or started before its plan was, is the [process](./process.md)'s to report, and a workspace may change or drop those reports; they are not doctor checks.
+- **Workspace:** what has to hold across files, charters, objectives and sidecars under any process (Rules, below).
 - **Configuration:** the settings that decide what the workspace is ([Configuration](./configuration.md#error-handling)).
 
 ## Severity Levels
@@ -38,22 +36,100 @@ Doctor uses the linter's three levels for every source:
 
 `doctor --fix` applies only the repairs the owning page defines. A finding without one stays reported.
 
-## Checks
+## Rules
 
-### Workspace checks
+Doctor checks a few rules, each something that must hold under any process. A finding names its rule; its level
+follows from what it costs (Severity Levels). A new check serves one of these rules, or argues for a new one.
 
-| Check | Level | Defined in |
-| --- | --- | --- |
-| A root README whose `id` disagrees with its sidecar while something references the sidecar's | Error | [Workspace](./workspace.md) |
-| A concept with no persisted identity (a Charter without `id`, a workspace without `workspace_id`) | Warning | [Workspace](./workspace.md#concept-identity) |
-| An Action's recorded charter id that disagrees with its file's Charter | Error | [Workspace](./workspace.md) |
-| Notes for an entity that exists nowhere | Warning | [Workspace](./workspace.md) |
+### Readable
 
-### Configuration checks
+Every workspace file reads into the model. One that does not is skipped or quarantined, so its work is hidden.
 
-| Check | Level | Defined in |
-| --- | --- | --- |
-| A configuration file that is not valid JSON, so its settings are dropped | Error | [Configuration](./configuration.md#error-handling) |
-| A value that is invalid, so its default is used | Warning | [Configuration](./configuration.md#error-handling) |
-| An `additional_workspaces` entry that does not exist | Warning | [Configuration](./configuration.md#error-handling) |
-| A field the reader does not know, which a newer client may have written | Info | [Configuration](./configuration.md#error-handling) |
+| Case | Level |
+| --- | --- |
+| A file that cannot be read or decoded: actions, charter, objective, sidecar or calendar | Error |
+| A file that does not parse, or parses only with recovery | Error |
+| A file whose charter cannot be told from its path | Error |
+| An archived file that cannot be read or parsed: history, no open work | Warning |
+
+### Identified
+
+Every concept's identity, and the workspace's name, is persisted rather than derived on each load
+([Workspace](./workspace.md#concept-identity)).
+
+| Case | Level |
+| --- | --- |
+| A Charter with no `id`, or with no document | Warning |
+| A workspace with no `workspace_id` | Warning |
+| A root README with no `id` while its sidecar records one | Warning |
+| A root with no alias in a workspace with no name | Warning |
+
+### Unique
+
+An identifier names one thing, or references to it resolve wrongly.
+
+| Case | Level |
+| --- | --- |
+| One UUID on more than one entity | Error |
+| One alias on more than one Charter | Error |
+
+### Resolves
+
+A reference names exactly one thing ([Reference syntax](./reference_syntax.md)).
+
+| Case | Level |
+| --- | --- |
+| A predecessor that names nothing, open, closed or archived: the action waits on nothing | Error |
+| A predecessor that names more than one thing: the action waits on nothing | Error |
+| A Charter's `parent` that names no Charter | Warning |
+| A Charter's `objectives` entry that names no objective | Warning |
+
+### Owned
+
+Stored data belongs to an entity that exists, and is stored where that entity is ([Workspace](./workspace.md)).
+
+| Case | Level |
+| --- | --- |
+| A calendar collection with no owning Charter: its events are quarantined | Error |
+| A sidecar file with no Charter file | Warning |
+| A sidecar entry for no action in its Charter or archive | Warning |
+| Notes for an entity that exists nowhere | Warning |
+| Notes stored in another Charter's sidecar: readers still find them, and `--fix` moves them | Info |
+
+### Agrees
+
+Two copies of one fact match. The anchor wins; `--fix` updates the copy when nothing depends on it.
+
+| Case | Level |
+| --- | --- |
+| An Action's recorded charter id that disagrees with its file's Charter | Error |
+| A root README `id` that disagrees with its sidecar's, while something references the sidecar's | Error |
+| The same, while nothing references it | Warning |
+| A calendar collection's name that no longer matches its Charter's alias | Warning |
+
+### Migrated
+
+A layout from an earlier version loads, but should be moved by hand.
+
+| Case | Level |
+| --- | --- |
+| `next.md` beside the root README | Warning |
+| Completed history under its old file name | Warning |
+
+### Configured
+
+The configuration loads as written ([Configuration](./configuration.md#error-handling)).
+
+| Case | Level |
+| --- | --- |
+| A configuration file that is not valid JSON: its settings are dropped | Error |
+| A value that is invalid: its default is used | Warning |
+| An `additional_workspaces` entry that does not exist | Warning |
+| A field the reader does not know, which a newer client may have written | Info |
+
+## Not Doctor's
+
+- **Process:** whether work is admitted, started before its plan, or waits on something abandoned. These are the
+  [process](./process.md)'s reports.
+- **An implementation's own contract:** a failure between an implementation's parts, such as a library given no
+  identity for a Charter that has none, is a bug to report, not a workspace finding.
