@@ -35,14 +35,16 @@ Relative paths are resolved from the directory containing `config.json`. Shell e
 
 ### XDG Base Directory Compliance
 
-All implementations MUST follow the XDG Base Directory specification:
+All implementations MUST follow the XDG Base Directory specification on every operating system: when an `XDG_*_HOME` variable is set, its directory is used, on Windows and macOS too. When it is unset, the operating system's own default applies:
 
-| Directory Type | Location | Default |
-|---------------|----------|---------|
-| Config | `$XDG_CONFIG_HOME/clearhead` | `~/.config/clearhead` |
-| Data | `$XDG_DATA_HOME/clearhead` | `~/.local/share/clearhead` |
-| State | `$XDG_STATE_HOME/clearhead` | `~/.local/state/clearhead` |
-| Cache (optional) | `$XDG_CACHE_HOME/clearhead` | `~/.cache/clearhead` |
+| Directory Type | Variable | Linux and other Unix | macOS | Windows |
+|---------------|----------|----------------------|-------|---------|
+| Config | `$XDG_CONFIG_HOME/clearhead` | `~/.config/clearhead` | `~/Library/Application Support/clearhead` | `%APPDATA%\clearhead` |
+| Data | `$XDG_DATA_HOME/clearhead` | `~/.local/share/clearhead` | `~/Library/Application Support/clearhead` | `%APPDATA%\clearhead` |
+| State | `$XDG_STATE_HOME/clearhead` | `~/.local/state/clearhead` | `~/Library/Application Support/clearhead` | `%LOCALAPPDATA%\clearhead` |
+| Cache (optional) | `$XDG_CACHE_HOME/clearhead` | `~/.cache/clearhead` | `~/Library/Caches/clearhead` | `%LOCALAPPDATA%\clearhead` |
+
+Every implementation resolves these the same way, so the CLI, the language server and editor plugins on one machine always agree on the user workspace. On macOS and Windows, config, data and state may share one directory; their file names do not collide. Paths elsewhere on this page use the Linux defaults.
 
 ### Default File Structure
 

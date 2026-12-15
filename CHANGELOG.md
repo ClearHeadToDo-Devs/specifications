@@ -4,6 +4,8 @@
 
 ### Changed
 
+**XDG variables apply on every operating system; without them, each system's own default does.** Config, data and state resolve to `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` when set, on Windows and macOS too, and otherwise to the system's default: the `~/.config` family on Linux, `~/Library/Application Support` on macOS, `%APPDATA%` (config, data) and `%LOCALAPPDATA%` (state) on Windows (`configuration.md` XDG Base Directory Compliance). `configuration.md` required the Linux defaults everywhere while `workspace.md` said `%APPDATA%` on Windows, so the CLI and the Neovim plugin each followed one page and looked for the user workspace in different places on Windows (Darrion, 2026-12-15).
+
 **A converted one-off's first occurrence exists from acceptance.** Accepting a one-off → recurring kind change materializes the new Habit's first occurrence at once, even before its slot arrives, and Actions that waited on the one-off wait on that occurrence (`process.md` Kind changes and identity). Otherwise a dependent would point at an occurrence that does not exist until its slot arrives, and the one-off's work would vanish from the list meanwhile. It is the one exception to future slots being read-only projections (Darrion, 2026-12-14).
 
 ### Added

@@ -18,7 +18,7 @@ For our work we generally have 3 scopes to consider:
 
 As is standard, each level is less prioritized than the next, so project scope overrides user scope which overrides machine-wide scope.
 
-The user-scope data is for data that belongs to the user of that actual machine but is not generally attached to a given project and its location is configured via the `XDG_DATA_HOME` environment variable, with a default of `~/.local/share/` for unix systems and `%APPDATA%` for windows systems.
+The user-scope data is for data that belongs to the user of that actual machine but is not generally attached to a given project and its location is `$XDG_DATA_HOME/clearhead` when `XDG_DATA_HOME` is set, on any operating system, and otherwise the operating system's default: `~/.local/share/clearhead` on Linux, `~/Library/Application Support/clearhead` on macOS, `%APPDATA%\clearhead` on Windows ([Configuration](./configuration.md#xdg-base-directory-compliance)).
 
 This defined by the presence of a `.clearhead` directory. This may be empty as to only express a desire for this to be designated a project-local scope
 

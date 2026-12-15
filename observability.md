@@ -40,10 +40,7 @@ ClearHead uses [OpenTelemetry](https://opentelemetry.io/) for observability:
 
 ## Storage Location
 
-Telemetry is stored in XDG state directory (machine-specific, not synced):
-
-- **Linux/macOS:** `~/.local/state/clearhead/telemetry/` (or `$XDG_STATE_HOME/clearhead/telemetry/`)
-- **Windows:** `%LOCALAPPDATA%\clearhead\state\telemetry\`
+Telemetry is stored in `telemetry/` under the state directory (machine-specific, not synced): `$XDG_STATE_HOME/clearhead/telemetry/` when the variable is set, otherwise `~/.local/state/clearhead/telemetry/` on Linux, `~/Library/Application Support/clearhead/telemetry/` on macOS and `%LOCALAPPDATA%\clearhead\telemetry\` on Windows ([Configuration](./configuration.md#xdg-base-directory-compliance)).
 
 ### File Format
 
