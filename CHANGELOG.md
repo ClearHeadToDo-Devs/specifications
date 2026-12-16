@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.12.0 — 2026-12-16
+
+A charter's calendar collection is named by its `id` (platform Decision 74), so a rename never moves a calendar, and doctor's workspace checks are grouped under eight rules. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.12.0/<name>.schema.json`.
 
 ### Changed
 
