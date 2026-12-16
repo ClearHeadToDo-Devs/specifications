@@ -110,7 +110,7 @@ The root is the `charters/` directory itself, anchored by reserved file roles:
 - `charters/README.md` — the root's prose and identity anchor; its frontmatter carries `id` and `alias` exactly as any [charter's](./charters.md#frontmatter) does
 - `charters/next.actions` — the root's action anchor, the same stem every directory-form charter uses for its own actions (`charters/<charter>/next.actions`)
 - `charters/.next.json` — the root's sidecar, mirroring the frontmatter `id`
-- `plans/next/` — the root's plan collection (vdir directory)
+- `plans/<id>/` — the root's plan collection (vdir directory), named by its `id` as every charter's is
 
 `next` names a file role, not a charter: there is no charter entity named `next`, so a named charter can never collide with the root. Unlike a directory-form charter, the root cannot take its name from its directory, which is always `charters/`; its name is its frontmatter `alias`.
 
@@ -150,7 +150,9 @@ Note: we use the hidden file convention here to indicate that this is a sidecar 
 
 A workspace's `<data_root>/plans/` directory stays a charter-scoped iCalendar vdir (Decision 31). A one-off Plan projects an Action's `@` block; a recurring Plan projects a Habit held in a habits file. Unscheduled Actions have no Plan resource.
 
-Every constructed charter owns one calculated collection path even when its directory does not exist. This relative path is derived from the charter's canonical workspace anchor and is not written into charter Markdown or sidecars. The vdir's location is part of the workspace layout, not configuration, and it belongs to exactly one workspace; transport tooling points at it where it is. Calendar resources attach to charters by exact collection ownership, never by mutable alias or title matching.
+Every constructed charter owns one calculated collection path even when its directory does not exist. The path is `plans/<id>/`, the charter's declared `id` in canonical lowercase form, so renaming the charter, moving it or changing its parent never moves its collection. A charter without a declared `id` owns no collection: an ephemeral identity is never persisted (see [Concept Identity](#concept-identity)), so its Plans are not projected until it has one. The vdir's location is part of the workspace layout, not configuration, and it belongs to exactly one workspace; transport tooling points at it where it is. Calendar resources attach to charters by exact collection ownership, never by mutable alias or title matching.
+
+Each collection carries a `displayname` file, the vdir convention for a collection's name, holding the charter's alias. Writers keep it current; a transport that syncs collection metadata shows it as the calendar's name.
 
 Each `.ics` file contains one `VCALENDAR` with a VEVENT master and same-UID recurrence overrides. VTODO is not part of this calendar integration. ClearHead-created filenames use UID, but readers identify resources by UID because transport may rename files.
 
@@ -160,17 +162,15 @@ Any charter with plans requires directory form. The `plans/` directory itself si
 
 All paths are relative to `<data_root>/plans/`. An example:
 
-- `next/<uid>.ics`
-- `work/<uid>.ics`
-- `work-feature/<uid>.ics`
-- `subproject/<uid>.ics`
+- `01951111-0000-7000-8000-000000000001/<uid>.ics`, with `displayname` `home`
+- `01951111-0000-7000-8000-000000000002/<uid>.ics`, with `displayname` `work`
+- `01951111-0000-7000-8000-000000000003/<uid>.ics`, with `displayname` `feature`
 
   which maps to charters:
 
-- the root charter (`next` is its reserved plan collection)
-- `work` charter
-- `work/feature` sub-charter (hierarchy encoded with `-`)
-- `subproject` charter
+- the root charter, alias `home`
+- the `work` charter
+- the `work/feature` sub-charter: lineage lives in the charters, not in collection names
 
 Multi-component `.ics` files are an import format, not a storage format. Implementations should provide an import path that splits them into individual resources within the target charter's `plans/` directory.
 
@@ -275,7 +275,7 @@ The scope is declared in config, not per-command. A user who configures addition
 `clearhead init` bootstraps a project workspace at `<cwd>/.clearhead/`; `clearhead init --user` bootstraps the user workspace at the resolved `data_dir`. Both accept `--name` and perform the same steps against their data root:
 
 1. Generates a UUIDv7 and writes `workspace_id`, `workspace_name`, `created_at` to `<data_root>/workspace.json` (skipped if `workspace_id` already present). If an older project workspace still carries these fields in `.clearhead/config.json`, `init` and `doctor` migrate them into the manifest and drop them from `config.json`.
-2. Creates the `charters/` directory structure and bootstraps the root charter (each file skipped if already present): `charters/README.md` with a minted `id` and an `alias` seeded from `workspace_name`, `charters/next.actions`, and the `charters/.next.json` sidecar mirroring that `id`. These files are structural: they let flat named charters resolve as children of the root and keep their plan-vdir slugs routable.
+2. Creates the `charters/` directory structure and bootstraps the root charter (each file skipped if already present): `charters/README.md` with a minted `id` and an `alias` seeded from `workspace_name`, `charters/next.actions`, and the `charters/.next.json` sidecar mirroring that `id`. These files are structural: they let flat named charters resolve as children of the root.
 3. Bootstraps the root objective (skipped if already present): `objectives/README.md` with a minted `id` and an `alias` seeded from `workspace_name`. When step 2 creates `charters/README.md`, its `objectives` names that alias; an existing root charter is never edited, even if it names no objective.
 
 `init` is idempotent — rerunning it on an already-initialized workspace is safe and never overwrites existing data or identity. It may restore a missing root-charter scaffold. Pass `--force` to regenerate identity fields. This assigns a new graph URI, so any consumer that referenced the old one no longer resolves to this workspace; the workspace's plaintext data is untouched.
@@ -306,7 +306,7 @@ One concept that is very important to the workspace format is the process of "ar
 
 Because `archive/` is a sibling of `charters/`, the moved files leave the default read set automatically, but reference resolution can still look into them: an archived `<` target resolves to one of three states — **satisfied** (target Completed), **abandoned** (target Cancelled), or **dangling** (resolves nowhere). Keeping archives as readable plaintext is the whole reason that three-way signal is possible.
 
-The `.ics` files in `plans/<charter-name>/` are **not** touched by archival. Per [decision 31][decisions], the plans vdir is a shared projection boundary and archival must not infer that its resources should be deleted. Archived Action records retain history while the vdir remains independently manageable through calendar tooling. A collection left without a live charter owner is invalid workspace state and must remain visible for explicit resolution; it is never silently adopted as an implicit charter.
+The `.ics` files in `plans/<charter-id>/` are **not** touched by archival. Per [decision 31][decisions], the plans vdir is a shared projection boundary and archival must not infer that its resources should be deleted. Archived Action records retain history while the vdir remains independently manageable through calendar tooling. A collection left without a live charter owner is invalid workspace state and must remain visible for explicit resolution; it is never silently adopted as an implicit charter.
 
 REMEMBER, per the [process spec][process] it is assumed that all child plans are completed/cancelled which is why the open files above are expected to be empty or atleast emptyable before being moved into `archive/`
 

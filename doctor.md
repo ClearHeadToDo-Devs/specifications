@@ -105,7 +105,7 @@ Two copies of one fact match. The anchor wins; `--fix` updates the copy when not
 | An Action's recorded charter id that disagrees with its file's Charter | Error |
 | A root README `id` that disagrees with its sidecar's, while something references the sidecar's | Error |
 | The same, while nothing references it | Warning |
-| A calendar collection's name that no longer matches its Charter's alias | Warning |
+| A calendar collection's `displayname` that does not match its Charter's alias | Warning |
 
 ### Migrated
 

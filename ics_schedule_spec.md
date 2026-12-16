@@ -12,9 +12,9 @@ Actions are native work in ordinary `.actions` files. Habits are native recurrin
 
 ## File location and discovery
 
-Each resource is one `VCALENDAR` in `plans/<charter-scope>/<resource>.ics`, containing a VEVENT master and any same-UID `RECURRENCE-ID` overrides. ClearHead emits `<uid>.ics`; readers identify the resource by UID, not filename. Transport-selected filenames are preserved. Duplicate master identities, including mixed component kinds, are errors, never traversal-order winners.
+Each resource is one `VCALENDAR` in `plans/<charter-id>/<resource>.ics`, containing a VEVENT master and any same-UID `RECURRENCE-ID` overrides. ClearHead emits `<uid>.ics`; readers identify the resource by UID, not filename. Transport-selected filenames are preserved. Duplicate master identities, including mixed component kinds, are errors, never traversal-order winners.
 
-Collection ownership follows the charter's canonical workspace anchor, not its alias, title or an arbitrary `next.actions` basename. See [Workspace](./workspace.md#plans).
+Collection ownership follows the charter's declared `id`, not its anchor, alias or title. See [Workspace](./workspace.md#plans).
 
 ## VEVENT-only integration
 

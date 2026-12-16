@@ -4,7 +4,9 @@
 
 ### Changed
 
-**Doctor checks a few rules, each case levelled by what it costs.** `doctor.md` groups its workspace checks under eight rules (Readable, Identified, Unique, Resolves, Owned, Agrees, Migrated, Configured) instead of a list of checks, and names what is not doctor's: process reports and an implementation's own contract. It departs from Core in four places: an ambiguous predecessor is an error, notes stored in another Charter's sidecar are information, a missing parent with open actions folds into the missing-parent case, and a missing charter id and implausible creation dates leave doctor (Darrion, 2026-12-08; still under his review).
+**A charter's calendar collection is named by its `id`.** The collection is `plans/<id>/` for every charter, the root included (no more `plans/next/`), so renaming or moving a charter never moves its calendar. Its name travels as the collection's `displayname` file, which holds the alias; doctor's mismatch check compares that file. A charter without a declared `id` owns no collection (`workspace.md` Plans, `ics_schedule_spec.md`, `doctor.md`). A collection path made from the anchor moved on every rename, and to a sync tool a moved collection is a new calendar beside an emptied one, which ClearHead cannot repair without driving the transport (Darrion, 2026-12-16; platform Decision 74).
+
+**Doctor checks a few rules, each case levelled by what it costs.** `doctor.md` groups its workspace checks under eight rules (Readable, Identified, Unique, Resolves, Owned, Agrees, Migrated, Configured) instead of a list of checks, and names what is not doctor's: process reports and an implementation's own contract. It departs from Core in four places: an ambiguous predecessor is an error, notes stored in another Charter's sidecar are information, a missing parent with open actions folds into the missing-parent case, and a missing charter id and implausible creation dates leave doctor (Darrion, 2026-12-08; reviewed 2026-12-16).
 
 ## v0.11.0 — 2026-12-15
 
