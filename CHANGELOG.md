@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Added
+
+**Doctor reports what calendar sync left for a person to decide.** An unresolved conflict or unanswered kind change is a warning under Agrees, with both values and the commands that decide it; `--fix` never chooses a side (`doctor.md`). It is reported only on the machine whose sync left it, because only that machine's records tell a conflict from an edit still waiting to sync. Doctor reads only the machine it runs on; passing its report elsewhere is the scheduler's job (Darrion, 2026-12-17; platform Decision 76).
+
 ## v0.12.0 — 2026-12-16
 
 A charter's calendar collection is named by its `id` (platform Decision 74), so a rename never moves a calendar, and doctor's workspace checks are grouped under eight rules. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.12.0/<name>.schema.json`.

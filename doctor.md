@@ -9,6 +9,8 @@ created: 2026-12-08
 
 `doctor` is the workspace's diagnostic command: it answers whether anything in the workspace is wrong. This page says what doctor runs, the rules it checks, how it ranks findings and how it exits.
 
+Doctor reads only the machine it runs on. It finds what that machine's files and records show, and neither asks another machine nor sends its findings to one.
+
 ## Sources
 
 Doctor reports findings from four sources, all on the same levels. The other sources also run where they are relevant: an editor shows syntax and lint findings for the file in hand, and every command warns when it loads a bad configuration.
@@ -106,6 +108,11 @@ Two copies of one fact match. The anchor wins; `--fix` updates the copy when not
 | A root README `id` that disagrees with its sidecar's, while something references the sidecar's | Error |
 | The same, while nothing references it | Warning |
 | A calendar collection's `displayname` that does not match its Charter's alias | Warning |
+| An Action or Habit and its calendar event that the last sync on this machine left for a person to decide ([Process](./process.md#plans)), and that still disagree: a conflict, or a kind change not yet answered | Warning |
+
+In the last case neither side is the anchor, so `--fix` never chooses one. The finding names each conflicting field
+with both values, or the proposed change, and the commands that decide it. A difference no sync on this machine has
+found to be a conflict is not reported: it may be an edit still waiting to sync.
 
 ### Migrated
 
