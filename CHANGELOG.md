@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.13.0 — 2026-12-17
+
+Doctor reports what calendar sync left for a person to decide, and reads only the machine it runs on (platform Decision 76). All eight schema `$id`s name `https://clearhead.dev/schemas/v0.13.0/<name>.schema.json`; the schemas are otherwise unchanged.
 
 ### Added
 
