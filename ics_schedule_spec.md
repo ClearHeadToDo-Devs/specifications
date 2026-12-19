@@ -24,7 +24,7 @@ A component has UID, SUMMARY and DTSTART; optional DTEND (or imported DURATION),
 
 The calendar shows the `@` block only. It is half-open: a DATE DTEND is the day after the last included date written in `@`; a time end is the written instant. `:` windows, lifecycle state, priority, contexts, hierarchy and dependencies stay local. Children are template steps, not independently recurring components.
 
-Time frames (UTC, floating, all-day DATE and IANA TZID) are preserved. Unknown/custom zones are not interpreted as the machine's local zone. Regeneration must preserve RDATE, EXDATE, time frames, overrides awaiting materialization, alarms, unrecognized properties, extensions, calendar metadata, original UID and transport-selected path. These facts must survive loss of reconstructible local state.
+A time written without a zone is in the **sync host's zone**, the system zone of the machine that runs sync (platform Decision 77). It is written to the calendar with that zone's TZID, never floating, so every device shows the same moment; a UTC or zoned calendar time for it, and a floating time authored on the calendar, is read as the host's wall time at that moment and written without a zone. A time that must keep another zone writes the zone in the text. Other time frames (UTC, all-day DATE, and an IANA TZID the Action or Habit already carries) are preserved. Unknown/custom zones are not interpreted as the machine's local zone. Regeneration must preserve RDATE, EXDATE, time frames, overrides awaiting materialization, alarms, unrecognized properties, extensions, calendar metadata, original UID and transport-selected path. These facts must survive loss of reconstructible local state.
 
 ### Description directives
 
@@ -50,6 +50,8 @@ Keys are ASCII strings, independent of the viewer or device zone. Seconds are al
 | TZID | `TZID=America/Los_Angeles:20261026T090000` | `U:2026-10-26T16:00:00Z` |
 
 For TZID slots, resolve in the series zone using RFC 5545 §3.3.5 (first occurrence in a fold, pre-gap offset for a nonexistent local time), not the host's zone. Preserve the frame separately for future expansion. In Los Angeles the fold slot `2026-11-01T01:30:00` keys as `U:2026-11-01T08:30:00Z`; the gap slot `2026-03-08T02:30:00` keys as `U:2026-03-08T10:30:00Z`. Devices in UTC, Los Angeles and Tokyo compute all these same keys. DATE and floating keys are never converted to UTC.
+
+A series whose DTSTART is floating is in the sync host's zone: a RECURRENCE-ID with a TZID or UTC value names the slot at that moment in the host's zone, keyed `F:`. When such a series is next written with the host's TZID, a slot already materialized under its `F:` key is that same occurrence and keeps its id; only slots not yet materialized take `U:` keys. An override whose RECURRENCE-ID names no slot of the series is held and reported.
 
 The native occurrence id is `UUIDv5(Habit UUID, "occurrence/" + key)`. A stamped step id is `UUIDv5(occurrence UUID, "step/" + template-step UUID)`, with lowercase hyphenated step UUID text. Template-step UUIDs are persisted before stamping: renaming or reordering a step never changes its id; a deliberately new step gets a new UUID. Derived ids are persisted on the generated lines. `app:slot` is the canonical key as `xsd:string`, not a viewer-resolved `xsd:dateTime`.
 

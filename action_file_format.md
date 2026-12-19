@@ -71,7 +71,8 @@ Timezones are optional; local time is assumed when omitted. Offsets and `Z` are 
 
 A time is kept as written: one without an offset is local time in the viewer's
 zone and is written back without one, and one with an offset keeps it, so a file
-never changes with the machine that formats it (Decision 52). A local time
+never changes with the machine that formats it (Decision 52). On the calendar,
+the viewer is the machine that runs sync ([ICS schedule](./ics_schedule_spec.md)). A local time
 resolves as RFC 5545 resolves one (§3.3.5): when it occurs twice, as clocks go
 back, it is the first occurrence; when it does not occur, as clocks go forward,
 it is read with the offset in effect before the gap, so `02:30` on the night

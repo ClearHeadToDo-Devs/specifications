@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**A time written without a zone is in the sync host's zone.** Sync writes it to the calendar with the host's TZID instead of floating, reads a zoned or UTC calendar time for it as the host's wall time, and matches a zoned RECURRENCE-ID on a floating series to the slot at that moment in the host's zone. A slot already materialized under its floating key keeps its id when the series takes the host's zone; an override that names no slot is held and reported (`ics_schedule_spec.md`, `action_file_format.md`). A phone moved two occurrences of a floating series and named them in Los Angeles time, so neither matched; the server owns the zone, and travel writes a zone in the text (Darrion, 2026-12-18; platform Decision 77).
+
 ## v0.13.0 — 2026-12-17
 
 Doctor reports what calendar sync left for a person to decide, and reads only the machine it runs on (platform Decision 76). All eight schema `$id`s name `https://clearhead.dev/schemas/v0.13.0/<name>.schema.json`; the schemas are otherwise unchanged.
