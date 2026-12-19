@@ -1,10 +1,14 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.15.0 — 2026-12-19
+
+A synced time keeps its wall time when the sync host's zone changes, and a one-off goes back to the calendar in the form sync writes for its text (platform Decision 77). All eight schema `$id`s name `https://clearhead.dev/schemas/v0.15.0/<name>.schema.json`; the schemas are otherwise unchanged.
 
 ### Changed
 
 **A time sync wrote keeps its wall time when the host's zone changes.** A calendar time still in the zone sync last wrote it in reads as a time without a zone, and is written again in the new host zone, so the text and waiting occurrence moves never change (`ics_schedule_spec.md`). Renaming tiny-server's zone from `US/Pacific` to `America/Los_Angeles` made its own series read as a phone edit: a conflict on every run, and a waiting move dropped (Darrion, 2026-12-19; platform Decision 77).
+
+**A one-off goes back to the calendar in the form sync writes for its text.** When both sides agree on its time, a one-off the calendar holds in another form (a date as a date-time; a time without a zone floating, in UTC or in another zone) is written again as a DATE, or in the host's zone, at the same moment: the calendar holds "never floating" from `ics_schedule_spec.md` for one-offs written before it or edited on a phone.
 
 ## v0.14.0 — 2026-12-19
 
