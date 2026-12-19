@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.14.0 — 2026-12-19
+
+The sync host owns the time zone (platform Decision 77): a time written without a zone goes to the calendar in the host's zone, and phone edits in other zones are read there. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.14.0/<name>.schema.json`; the schemas are otherwise unchanged.
 
 ### Changed
 
