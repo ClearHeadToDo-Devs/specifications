@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**A time sync wrote keeps its wall time when the host's zone changes.** A calendar time still in the zone sync last wrote it in reads as a time without a zone, and is written again in the new host zone, so the text and waiting occurrence moves never change (`ics_schedule_spec.md`). Renaming tiny-server's zone from `US/Pacific` to `America/Los_Angeles` made its own series read as a phone edit: a conflict on every run, and a waiting move dropped (Darrion, 2026-12-19; platform Decision 77).
+
 ## v0.14.0 — 2026-12-19
 
 The sync host owns the time zone (platform Decision 77): a time written without a zone goes to the calendar in the host's zone, and phone edits in other zones are read there. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.14.0/<name>.schema.json`; the schemas are otherwise unchanged.
