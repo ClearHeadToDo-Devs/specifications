@@ -51,6 +51,7 @@ Every workspace file reads into the model. One that does not is skipped or quara
 | --- | --- |
 | A file that cannot be read or decoded: actions, charter, objective, sidecar or calendar | Error |
 | A file that does not parse, or parses only with recovery | Error |
+| A calendar file that parses, but holds no event or has one without UID, SUMMARY or DTSTART: sync holds it ([held resources](./ics_schedule_spec.md#vevent-only-integration)) | Error |
 | A file whose charter cannot be told from its path | Error |
 | An archived file that cannot be read or parsed: history, no open work | Warning |
 
