@@ -8,6 +8,8 @@
 
 **Doctor reports a held calendar file.** A calendar file that parses but holds no event, or has one without UID, SUMMARY or DTSTART, is an Error under Readable, beside a file that does not parse (`doctor.md`).
 
+**A moved occurrence arrives at its new time.** A calendar edit that moves an occurrence not yet materialized now decides when it arrives: moved earlier, it is materialized at the new time rather than at its original slot; moved later, not before the new time (`process.md`). An occurrence moved from Sunday to Saturday appeared only on Sunday, a day after the time it was moved to (found 2026-12-19 on tiny-server).
+
 ## v0.15.0 — 2026-12-19
 
 A synced time keeps its wall time when the sync host's zone changes, and a one-off goes back to the calendar in the form sync writes for its text (platform Decision 77). All eight schema `$id`s name `https://clearhead.dev/schemas/v0.15.0/<name>.schema.json`; the schemas are otherwise unchanged.
