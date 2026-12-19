@@ -191,7 +191,7 @@ user deliberately requests cascading mutations.
 
 Plans are VEVENT calendar projections of Action blocks and Habits. Native text owns the work; calendar edits can change the projected fields, not local workflow facts.
 
-An unscheduled Action has no Plan. Assigning or changing `@` creates or updates its one-off Plan; a calendar schedule edit updates `@`. Clearing `@` removes the Plan without closing the Action. Deleting an established Plan unschedules the Action without deleting or cancelling it. An untracked snapshot's absence alone is not evidence of deletion.
+An unscheduled Action has no Plan. Assigning or changing `@` creates or updates its one-off Plan; a calendar schedule edit updates `@`. Clearing `@` removes the Plan without closing the Action. Deleting an established Plan unschedules the Action without deleting or cancelling it. An untracked snapshot's absence alone is not evidence of deletion, and neither is an event's absence while a calendar resource does not read cleanly ([held resources](./ics_schedule_spec.md#vevent-only-integration)).
 
 A genuinely new, unrelated VEVENT in an owned collection creates a scheduled, not-started Action in its owning Charter, using SUMMARY and human DESCRIPTION. Its arbitrary calendar UID is never mistaken for native Action identity.
 

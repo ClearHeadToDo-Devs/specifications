@@ -20,7 +20,7 @@ Collection ownership follows the charter's declared `id`, not its anchor, alias 
 
 Plans use VEVENT only.
 
-A component has UID, SUMMARY and DTSTART; optional DTEND (or imported DURATION), DESCRIPTION, RRULE, RDATE, EXDATE and occurrence overrides. Missing required fields and duplicate identities are actionable errors local to the resource; unrelated files continue.
+A component has UID, SUMMARY and DTSTART; optional DTEND (or imported DURATION), DESCRIPTION, RRULE, RDATE, EXDATE and occurrence overrides. Missing required fields and duplicate identities are actionable errors local to the resource; unrelated files continue. A resource that does not read cleanly (it does not parse, or a component lacks one of these fields) is **held**: sync leaves it as it is and reports it, and while any resource is held it reads no event as deleted, because the held resource may be the event sync is missing. A linked one-off stays scheduled and a Habit stays open, and neither is written again, until the resource reads cleanly or is removed.
 
 The calendar shows the `@` block only. It is half-open: a DATE DTEND is the day after the last included date written in `@`; a time end is the written instant. `:` windows, lifecycle state, priority, contexts, hierarchy and dependencies stay local. Children are template steps, not independently recurring components.
 

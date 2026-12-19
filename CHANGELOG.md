@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**A calendar resource that does not read cleanly is held, and nothing is read as deleted meanwhile.** A resource that does not parse, or has a component without UID, SUMMARY or DTSTART, is left as it is and reported; while one is held, sync reads no event as deleted, so a linked one-off stays scheduled and a Habit stays open (`ics_schedule_spec.md`, `process.md`). One line ending in a bare LF inside a CRLF event file hid the event's UID, and sync unscheduled its Action (found 2026-12-19 walking the calendar tutorial).
+
 ## v0.15.0 — 2026-12-19
 
 A synced time keeps its wall time when the sync host's zone changes, and a one-off goes back to the calendar in the form sync writes for its text (platform Decision 77). All eight schema `$id`s name `https://clearhead.dev/schemas/v0.15.0/<name>.schema.json`; the schemas are otherwise unchanged.
