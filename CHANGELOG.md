@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.16.0 — 2026-12-23
+
+A calendar file that does not read cleanly is held and reported, and never read as a deletion; an occurrence moved on the calendar arrives at its new time. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.16.0/<name>.schema.json`; the schemas are otherwise unchanged.
 
 ### Changed
 
