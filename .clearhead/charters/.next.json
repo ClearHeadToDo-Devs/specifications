@@ -1,5 +1,5 @@
 {
-  "$schema": "https://clearhead.dev/schemas/v0.8.0/charter_metadata.schema.json",
+  "$schema": "https://clearhead.dev/schemas/v0.15.0/charter_metadata.schema.json",
   "charter": {
     "id": "01a0dae1-07d8-7b90-82df-fcf896f2022d"
   },
@@ -17,6 +17,27 @@
         "at": "2026-11-25T01:18:27Z",
         "by": "agent:facilitator",
         "text": "From review 20261102-024334/10. The steward ran jsonschema by hand for v0.4.0 and all nine examples behaved as named."
+      }
+    ],
+    "01a2449e-6f58-78a2-ad5b-06dd75116332": [
+      {
+        "at": "2026-12-23T23:09:26Z",
+        "by": "agent:facilitator",
+        "text": "Description until 2026-12-23, kept word for word: Darrion decided 2026-12-05 (platform Decision 69): a deletion in one collection unschedules as Plans says, even the collection's last event; when the whole plans vdir is missing or every collection with sync history is empty, sync changes nothing and exits nonzero unless forced (--force-delete). process.md Plans says only 'Deleting an established Plan unschedules the Action'; add the whole-vdir exception. Found by the Claude review of platform run 20261205-044224 (finding 3). Implementation: platform =empty-vdir-unschedules."
+      }
+    ],
+    "01a24d29-faa6-70f3-8844-ca865a8e21a9": [
+      {
+        "at": "2026-12-23T23:09:26Z",
+        "by": "agent:facilitator",
+        "text": "Description until 2026-12-23, kept word for word: Decided 2026-07-17 (#019f6eaf, platform archive/identity) but closed with only the identity half done: config_sources (clearhead-core filesystem/config.rs:62) reads only the global and project layers. Found 2026-12-06: additional_workspaces in the global config leaks into every project workspace without its own."
+      }
+    ],
+    "01a25385-44af-70c1-98f0-33e5b74e0866": [
+      {
+        "at": "2026-12-23T23:09:26Z",
+        "by": "agent:facilitator",
+        "text": "Description until 2026-12-23, kept word for word: linting.md promises rules can be disabled, and doctor.md (2026-12-08) relies on it to opt lint rules out of doctor, but configuration.md never says how. Found while drafting doctor.md."
       }
     ]
   }
