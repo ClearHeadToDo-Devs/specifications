@@ -270,6 +270,8 @@ Query scope is determined by the `additional_workspaces` configuration:
 
 The scope is declared in config, not per-command. A user who configures additional workspaces intends cross-workspace visibility by default. This means the platform repository, which lists all submodule workspaces as `additional_workspaces`, queries across all of them without any additional flags.
 
+A UUID identifies an entity in every workspace, but a reference resolves only within the workspaces in view. Nothing searches the machine for other workspaces: a caller outside every workspace, such as a hook or a scheduled job, supplies the scope itself, for example by running from the workspace it means.
+
 ### Initialization
 
 `clearhead init` bootstraps a project workspace at `<cwd>/.clearhead/`; `clearhead init --user` bootstraps the user workspace at the resolved `data_dir`. Both accept `--name` and perform the same steps against their data root:

@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**A UUID identifies everywhere; the workspaces in view resolve it.** `workspace.md` Query Scope says so in one sentence: a reference resolves only within the workspaces in view, and a caller outside every workspace supplies the scope. No behaviour changes; the rule was only implied by `ontology.md` and Query Scope together (Darrion, 2026-12-29; platform Decision 79).
+
 ## v0.16.0 — 2026-12-23
 
 A calendar file that does not read cleanly is held and reported, and never read as a deletion; an occurrence moved on the calendar arrives at its new time. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.16.0/<name>.schema.json`; the schemas are otherwise unchanged.
