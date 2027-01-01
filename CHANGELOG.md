@@ -1,6 +1,8 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.17.0 — 2027-01-01
+
+Work in progress under a charter that isn't active is a lint warning, and `workspace.md` says which workspaces resolve a UUID. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.17.0/<name>.schema.json`; the schemas are otherwise unchanged.
 
 ### Added
 
