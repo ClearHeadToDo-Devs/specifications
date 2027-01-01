@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+**W020 reports an in-progress Action beneath a `New` or `Blocked` Charter.** The warning `process.md` already named for this contradiction now has a rule in `linting.md`. Not-started Actions there are planning and are not reported.
+
 ### Changed
 
 **A UUID identifies everywhere; the workspaces in view resolve it.** `workspace.md` Query Scope says so in one sentence: a reference resolves only within the workspaces in view, and a caller outside every workspace supplies the scope. No behaviour changes; the rule was only implied by `ontology.md` and Query Scope together (Darrion, 2026-12-29; platform Decision 79).

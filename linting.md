@@ -529,6 +529,36 @@ because the plaintext field is absent.
 
     **Fix suggestion:** complete the Habit, or extend its `UNTIL` or `COUNT`.
 
+#### W020: In-Progress Action Beneath a Planning Charter
+
+    **Fixable:** No
+
+    An Action in progress (`[-]`) sits beneath a Charter that is `New` or
+    `Blocked`, whether its own Charter or one above it
+    ([process](./process.md#state), [charters](./charters.md)). An Action
+    not started (`[ ]`) there is planning and is not reported.
+
+    ```yaml
+    # charters/renovate.md
+    state: New
+    ```
+
+    ```actions
+    [-] Strip the wallpaper
+    [ ] Choose the paint
+    ```
+
+    Only the first line is reported.
+
+    **Rationale:** a `New` or `Blocked` Charter is not admitted, so work begun
+    under it contradicts its state. Waiting work is how a Charter is planned;
+    work underway is a contradiction the process reports rather than
+    normalizes. It is a warning because the state may be out of date rather
+    than the work wrong.
+
+    **Fix suggestion:** activate the Charter, or set the Action back to `[ ]`
+    or `[=]`.
+
 ### 3. Style and Conventions (Info)
 
 #### I001: Closed State Requires Completed Date

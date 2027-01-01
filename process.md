@@ -173,7 +173,8 @@ Cross-level contradictions remain visible and are diagnosed rather than
 silently normalized:
 
 - an `Active` descendant Charter or `InProgress` Action beneath `New` or
-  `Blocked` ancestry is a warning;
+  `Blocked` ancestry is a warning ([W020](./linting.md#w020-in-progress-action-beneath-a-planning-charter)
+  for the Action);
 - an open descendant Charter or Action beneath `Closed` or `Cancelled` ancestry
   is an error.
 
