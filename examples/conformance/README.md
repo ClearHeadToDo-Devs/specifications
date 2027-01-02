@@ -26,6 +26,7 @@ consumes the semantic families behind its opt-in `spec-conformance` feature.
 | --- | --- |
 | `parse/every_field.actions` | one action; every represented metadata field has the value written in the source; no diagnostics |
 | `parse/legacy_duration.actions` | one action whose do-date is the block `2026-10-03T09:00/2026-10-03T09:15` (fifteen minutes); formatting writes `@2026-10-03T09:00/2026-10-03T09:15` and no `D` (Decision 51) |
+| `parse/zone_suffix.actions` | three actions; the first is 09:00 wall time in America/Los_Angeles (`2027-03-10T17:00Z`); the second, `02:30` on the night of the gap, is `03:30` PDT (`2027-03-14T10:30Z`); the third is half-open from 09:00 to 17:00 in Asia/Tokyo (`00:00Z` to `08:00Z`); formatting writes each suffix back unchanged |
 | `parse/uuid_v7_derivation.actions` | the UUIDv7 identity is preserved; no retired `W004` diagnostic is emitted; workspace provenance may derive a creation instant when hydrating persisted metadata |
 | `archive/completed_tree.actions` | completed parent and child; no tree-consistency diagnostic; ready for archive |
 | `diagnostics/inconsistent_tree.actions` | closed parent with an open child → exactly one **`W002`** at the parent node |

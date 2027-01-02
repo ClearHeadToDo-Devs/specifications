@@ -78,6 +78,35 @@ back, it is the first occurrence; when it does not occur, as clocks go forward,
 it is read with the offset in effect before the gap, so `02:30` on the night
 clocks jump from `02:00` to `03:00` is `03:30`.
 
+### Naming a zone (`time-zone-suffix`)
+
+A time that must stay in another zone (travel) carries the zone in its text as an
+`[Area/City]` suffix, after RFC 9557 and platform Decision 81: a date, `T`, a time,
+then the IANA zone name in square brackets with no space, such as
+`2027-03-10T09:00[America/Los_Angeles]`. The time is the wall time in that zone.
+
+- **Zone alone.** The suffix follows a time without an offset. A time with an offset
+  or `Z` and a suffix (`2027-03-10T09:00-08:00[America/Los_Angeles]`) is a parse
+  error; the reader does not choose between the two.
+- **A time is needed.** A date alone cannot take a suffix.
+- **Unknown zone.** A name that is not an IANA zone name the reader knows is kept as
+  written and is not resolved: it is never read as the viewer's zone or as UTC, and
+  the time has no instant to order or compare by. Lint reports it as an error.
+- **A clock change** follows the local-time rule above, in the named zone: a time
+  that occurs twice is the first, and one that does not occur is read with the offset
+  before the gap. `2027-03-14T02:30[America/Los_Angeles]` is `03:30` (PDT) and
+  `2026-11-01T01:30[America/Los_Angeles]` is the first, PDT, `01:30`. The second
+  cannot be written with a zone; an offset alone names it.
+- **Kept as written.** Formatting writes the suffix back unchanged; a range may
+  carry it on either end, each end in its own zone.
+- **The calendar.** Sync writes such a time with that zone as its TZID and reads it
+  back with the suffix ([ICS schedule](./ics_schedule_spec.md)).
+
+Valid: `@2027-03-10T09:00[America/Los_Angeles]`,
+`@2027-03-10T09:00[Asia/Tokyo]/2027-03-10T17:00[Asia/Tokyo]`. Not valid as a zoned time:
+`@2027-03-10[America/Los_Angeles]` (no time), `@2027-03-10T09:00Z[Europe/Paris]`
+(offset and zone), `@2027-03-10T09:00[Mars/Olympus]` (unknown zone: kept, reported).
+
 A date covers its whole day. A date and time is an instant, however precisely it
 is written: `T17:00` and `T17:00:00` are the same instant. A range `start/end` is
 half-open: it begins at the start's first instant and ends where the end does, a
