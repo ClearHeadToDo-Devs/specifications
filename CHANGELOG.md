@@ -1,5 +1,11 @@
 # Changelog - Actions Specifications
 
+## Unreleased
+
+### Changed
+
+**Which charter a file belongs to is a table.** `workspace.md` now lists document and actions paths with the charter each belongs to, for flat, directory and root charters. The rule is unchanged; it covered only `.actions` files, and Core and the Neovim plugin had read it differently.
+
 ## v0.17.0 — 2027-01-01
 
 Work in progress under a charter that isn't active is a lint warning, and `workspace.md` says which workspaces resolve a UUID. All eight schema `$id`s name `https://clearhead.dev/schemas/v0.17.0/<name>.schema.json`; the schemas are otherwise unchanged.

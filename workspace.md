@@ -202,7 +202,18 @@ When a charter is archived, its known files (`charters/<charter>.actions`, `.com
 
 Readers classify `.habits.actions` and `.completed.actions` before the general `.actions` suffix, removing the entire known suffix to find the charter stem. Discovery, parsing, lowering, mutation, archive, lint/doctor, RDF publication and editor navigation must all use that classification. The same files must neither be discovered twice nor leak template children or archived occurrences into the live Action index. Test root, flat and directory charters, archive moves and unrelated supporting files. Archive-aware duplicate suppression still reads terminal occurrence lineage.
 
-Charter stem derivation follows the same rules as plan name inference: `next.actions` in a directory-form charter uses that directory's name; `charters/next.actions` is the root's reserved anchor and takes its name from `charters/README.md` (see [The Root Charter](#the-root-charter)); all other `.actions` files use the file stem.
+#### Charter names from paths
+
+`README.md` is a charter's document and `next.actions` its actions. Either can exist without the other, and both belong to the same charter: the directory they are in. Any other file belongs to the charter named by its stem.
+
+| Path under `charters/` | Charter |
+| --- | --- |
+| `health.md`, `health.actions`, `health.habits.actions`, `health.completed.actions` | `health` |
+| `work/README.md`, `work/next.actions`, `work/next.habits.actions`, `work/work.completed.actions` | `work` |
+| `work/obs.md`, `work/obs.actions` | `obs`, a child of `work` |
+| `README.md`, `next.actions`, `next.habits.actions`, `next.completed.actions` | the root, named by its `alias` (see [The Root Charter](#the-root-charter)) |
+
+The root is never named `next` or `charters`. Those are a file role and a directory.
 
 ## Concept Identity
 
