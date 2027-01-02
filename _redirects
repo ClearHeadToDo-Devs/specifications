@@ -4,6 +4,7 @@
 # the release branch; v1/<x.y.z> and /schemas/<tag>/ are that release exactly.
 /vocab/app/v1                  /ontology#application-graph  302
 /vocab/app/v1/:version         https://github.com/ClearHeadToDo-Devs/specifications/blob/v:version/ontology.md#application-graph  302
+# /schemas/<name> is a file on this site: the schema's permanent name, as of the latest release (Decision 82).
 /schemas/:tag/:name            https://raw.githubusercontent.com/ClearHeadToDo-Devs/specifications/:tag/schemas/:name  302
 /specifications/app-shapes     /schemas/app.shapes.ttl  302
 /specifications/graph-shapes   /schemas/graph.shapes.ttl  302

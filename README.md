@@ -18,13 +18,15 @@ To avoid duplication and drift:
 
 The specifications are released together under one [semantic version](https://semver.org), tagged `vMAJOR.MINOR.PATCH`; `CHANGELOG.md` records what each release changed. While the major version is 0, any release may change the contract.
 
-An implementation conforms to a release, never to a branch. Every schema's `$id` names the release it belongs to:
+An implementation conforms to a release, never to a branch. A schema has one permanent name, its `$id`, which doesn't change from release to release (platform Decision 82):
 
 ```text
-https://clearhead.dev/schemas/<tag>/<name>.schema.json
+https://clearhead.dev/schemas/<name>.schema.json
 ```
 
-and a document declares the schema it follows with that URL as its `$schema`. A release is one commit that moves every `$id` to the new tag and gives the changelog's pending entries that version; the tag points at that commit.
+A document declares the schema it follows with that URL as its `$schema`. The URL serves the latest release; `https://clearhead.dev/schemas/<tag>/<name>.schema.json` serves the schema as it was in one release. A change that stops existing documents from validating gets a new name.
+
+To release: give the changelog's pending entries the version, commit, tag that commit, and push `main`, the tag and `release`.
 
 `clearhead.dev` is this specification as a site, published from the `release` branch (platform Decision 49): a release is tagged on `main`, `release` is fast-forwarded to it, and the site, the application vocabulary (`https://clearhead.dev/vocab/app/v1#`) and the schemas update together. Releases before v0.2.0 named their schemas by their `raw.githubusercontent.com` URL, which still resolves.
 

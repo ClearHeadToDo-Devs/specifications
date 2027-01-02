@@ -8,6 +8,8 @@
 
 ### Changed
 
+**A schema has one permanent name.** Every `$id` is now `https://clearhead.dev/schemas/<name>.schema.json`, without a release in it (platform Decision 82), so a release no longer edits the schemas. The schemas are otherwise unchanged. URLs that name a release keep resolving, so existing documents need no change; write the permanent name from now on.
+
 **Which charter a file belongs to is a table.** `workspace.md` now lists document and actions paths with the charter each belongs to, for flat, directory and root charters. The rule is unchanged; it covered only `.actions` files, and Core and the Neovim plugin had read it differently.
 
 ## v0.17.0 — 2027-01-01
