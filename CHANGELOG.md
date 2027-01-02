@@ -1,6 +1,6 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.18.1 — 2027-01-02
 
 ### Changed
 
