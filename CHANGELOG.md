@@ -1,6 +1,6 @@
 # Changelog - Actions Specifications
 
-## Unreleased
+## v0.18.0 — 2027-01-02
 
 ### Added
 
@@ -291,6 +291,7 @@ The first release: the specifications as of this entry, including every dated en
 ### Removed
 
 **Query Output Specification** (`query_output.md`) — relocated out of the shared spec set. Query output has a single producer (`clearhead-graphd`), so its contract is that tool's public interface, not cross-implementation law that this repo exists to hold. The move:
+
 - Semantic principles (identity, query-form-follows-shape, ordering, the stateless-producer seam, aggregates) → `clearhead-graphd/docs/query_contract.md`, alongside the existing field-level export contract.
 - CLI presentation (shape×destination; `read`→native, `query`→structured) → `clearhead-cli/docs/UI.md`.
 
@@ -301,6 +302,7 @@ The core reframe carried across: "one payload, every consumer" became "one **sem
 ### Added
 
 **Query Output Specification v1.0.0** (`query_output.md`)
+
 - Defines the single JSON-LD output contract for query/view results: one payload for all consumers (clients and integration partners); simple clients read `@graph` and ignore `@context`. No per-consumer serialization.
 - Canonical identity is semantic `@id`, exported to simple clients as compacted `id`; that identity is what mutation verbs target.
 - Query form follows data shape — `SELECT` for ordered lists/trees, `CONSTRUCT` for networks — while serialization stays JSON-LD either way.
@@ -308,10 +310,13 @@ The core reframe carried across: "one payload, every consumer" became "one **sem
 - Establishes the stateless-producer + verbs-by-identity seam; client widgets (quickfix, DOT) are explicitly client concerns.
 
 ## 2026-01-24
+
 ### Refactor: move older specifications to archive
+
 Moved a few specifications to `Archive` folder as we move to an RDF-centric approach:
-- sql_schema: no need as RDF does more work 
-- json_schema: superseded by ontology 
+
+- sql_schema: no need as RDF does more work
+- json_schema: superseded by ontology
 - event logging specification as this is now handled by the sync specification
 
 ## 2026-01-18
@@ -319,6 +324,7 @@ Moved a few specifications to `Archive` folder as we move to an RDF-centric appr
 ### Changed
 
 **Formatting Specification v2.1.0** (`formatting.md`)
+
 - **Breaking:** Reduced scope to vertical spacing only (newlines between actions)
 - Removed horizontal spacing enforcement - format is whitespace-insensitive by design
 - Removed indentation enforcement - depth markers define hierarchy, not whitespace
@@ -327,6 +333,7 @@ Moved a few specifications to `Archive` folder as we move to an RDF-centric appr
 - Dramatically simplified specification
 
 **Formatting Specification v2.0.0** (`formatting.md`)
+
 - Removed list style - single format only
 - Removed metadata ordering from formatter scope
 
@@ -337,6 +344,7 @@ The `.actions` format was designed to be whitespace-insensitive: `[x]Task$Desc` 
 Similarly, hierarchy is defined by depth markers (`>`, `>>`, etc.), not by indentation. Enforcing indentation is cosmetic, not semantic.
 
 By reducing the formatter to just "ensure newlines between actions," we:
+
 1. Embrace the format's whitespace-insensitive design
 2. Enable simple Topiary implementation (50 lines of queries)
 3. Move formatting upstream to tree-sitter-actions where it belongs
@@ -356,6 +364,7 @@ By reducing the formatter to just "ensure newlines between actions," we:
 ### Changed
 
 **Formatting Specification v1.1.0** (`formatting_specification.md`)
+
 - **Expanded scope:** Formatter now enforces ALL spacing (horizontal + vertical)
 - Removed caveats about "recommends but doesn't enforce horizontal spacing"
 - Clarified that spec defines target behavior; implementations work toward conformance
@@ -363,6 +372,7 @@ By reducing the formatter to just "ensure newlines between actions," we:
 - Design principle #5 changed from "Pragmatic scope" to "Zero-configuration"
 
 **Linting Specification v1.1.0** (`linting_specification.md`)
+
 - **Breaking change:** Removed spacing rules (S001-S004)
 - Spacing is now handled entirely by the formatter
 - Linter focuses exclusively on semantic correctness, temporal logic, and style preferences
@@ -373,10 +383,12 @@ By reducing the formatter to just "ensure newlines between actions," we:
 ### Rationale
 
 The original design had formatters handling vertical spacing and linters handling horizontal spacing due to tree-sitter grammar limitations. This created an awkward separation where:
+
 - Formatter: vertical layout only
 - Linter: horizontal spacing + semantics
 
 New design has clean separation based on user intent:
+
 - **Formatter** (automatic, opinionated): ALL presentation (horizontal + vertical spacing)
 - **Linter** (configurable, optional): Semantic correctness only
 
@@ -385,6 +397,7 @@ This means formatters must work around grammar limitations (e.g., by serializing
 ### Implementation Status (as of 2026-01-03)
 
 **clearhead-cli** (Rust implementation):
+
 - ✅ Horizontal spacing implemented in `format_as_actions_basic()`
 - ✅ Spec-compliant formatter working
 - ⚠️ Topiary disabled (was stripping spacing)
