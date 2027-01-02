@@ -4,7 +4,7 @@
 
 ### Added
 
-**A written time can name its zone.** `action_file_format.md` gives a time an RFC 9557 `[Area/City]` suffix, zone alone and without an offset (platform Decision 81): `2027-03-10T09:00[America/Los_Angeles]`. A suffix with an offset or `Z` is a parse error; an unknown zone name is kept as written and reported, never read as the viewer's zone; repeated and skipped hours follow the existing local-time rule. `ics_schedule_spec.md`: such a time goes to the calendar with that TZID and comes back with the suffix. Times without a zone are unchanged. Not yet implemented in the grammar, Core or sync.
+**A written time can name its zone.** `action_file_format.md` gives a time an RFC 9557 `[Area/City]` suffix, zone alone and without an offset (platform Decision 81): `2027-03-10T09:00[America/Los_Angeles]`. A suffix with an offset or `Z` is a parse error; an unknown zone name is kept as written and reported, never read as the viewer's zone; repeated and skipped hours follow the existing local-time rule. `ics_schedule_spec.md`: such a time goes to the calendar with that TZID and comes back with the suffix, and an edit made in another zone is converted to the one in the text. Times without a zone are unchanged. Not yet implemented in the grammar, Core or sync.
 
 ### Changed
 

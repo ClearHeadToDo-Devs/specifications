@@ -78,6 +78,12 @@ back, it is the first occurrence; when it does not occur, as clocks go forward,
 it is read with the offset in effect before the gap, so `02:30` on the night
 clocks jump from `02:00` to `03:00` is `03:30`.
 
+A date covers its whole day. A date and time is an instant, however precisely it
+is written: `T17:00` and `T17:00:00` are the same instant. A range `start/end` is
+half-open: it begins at the start's first instant and ends where the end does, a
+date's following midnight or a time itself. `@` and `:` read dates, times and
+ranges the same way (Decisions 47 and 51).
+
 ### Naming a zone (`time-zone-suffix`)
 
 A time that must stay in another zone (travel) carries the zone in its text as an
@@ -100,18 +106,13 @@ then the IANA zone name in square brackets with no space, such as
 - **Kept as written.** Formatting writes the suffix back unchanged; a range may
   carry it on either end, each end in its own zone.
 - **The calendar.** Sync writes such a time with that zone as its TZID and reads it
-  back with the suffix ([ICS schedule](./ics_schedule_spec.md)).
+  back with the suffix, also when the event was moved from another zone
+  ([ICS schedule](./ics_schedule_spec.md)).
 
 Valid: `@2027-03-10T09:00[America/Los_Angeles]`,
 `@2027-03-10T09:00[Asia/Tokyo]/2027-03-10T17:00[Asia/Tokyo]`. Not valid as a zoned time:
 `@2027-03-10[America/Los_Angeles]` (no time), `@2027-03-10T09:00Z[Europe/Paris]`
 (offset and zone), `@2027-03-10T09:00[Mars/Olympus]` (unknown zone: kept, reported).
-
-A date covers its whole day. A date and time is an instant, however precisely it
-is written: `T17:00` and `T17:00:00` are the same instant. A range `start/end` is
-half-open: it begins at the start's first instant and ends where the end does, a
-date's following midnight or a time itself. `@` and `:` read dates, times and
-ranges the same way (Decisions 47 and 51).
 
 # Field Semantics
 
